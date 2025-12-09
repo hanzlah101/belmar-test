@@ -1,19 +1,19 @@
+import type React from "react"
 import { getAuthToken, removeAuthToken } from "@/lib/cookies"
-import { redirect } from "@/i18n/navigation"
 import { InitializeAuthProvider } from "@/providers/InitializeAuthProvider"
 import { getUser } from "@/features/auth/actions"
-import { getLocale } from "next-intl/server"
 import DashboardSidebar from "@/features/dashboard/components/DashboardSidebar"
 import DashboardHeader from "@/features/dashboard/components/DashboardHeader"
 
-const DashboardRootLayout: React.FC<{ children: React.ReactNode }> = async ({
-  children
-}) => {
-  const [token, locale] = await Promise.all([getAuthToken(), getLocale()])
+type DashboardRootLayoutProps = {
+  children: React.ReactNode
+}
+
+const DashboardRootLayout = async ({ children }: DashboardRootLayoutProps) => {
+  const token = await getAuthToken()
 
   if (!token) {
     await removeAuthToken()
-    redirect({ href: "/login", locale: locale || "en" })
     return
   }
 
@@ -21,7 +21,6 @@ const DashboardRootLayout: React.FC<{ children: React.ReactNode }> = async ({
 
   if (!(response.success && response.user)) {
     await removeAuthToken()
-    redirect({ href: "/login", locale: locale || "en" })
     return
   }
 
