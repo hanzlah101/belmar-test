@@ -1,3 +1,1 @@
-const AdminPage = () => <div>AdminPage</div>
-
-export default AdminPage
+export { default } from "@/features/dashboard/pages/admin"

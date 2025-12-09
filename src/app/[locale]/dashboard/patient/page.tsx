@@ -1,3 +1,1 @@
-const PatientPage = () => <div>PatientPage</div>
-
-export default PatientPage
+export {default} from "@/features/dashboard/pages/patient"

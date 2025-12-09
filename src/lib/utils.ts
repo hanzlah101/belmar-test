@@ -23,3 +23,16 @@ export const applyFieldErrors = <T extends FieldValues>(
     })
   }
 }
+
+export const getInitials = (name?: string | null, letters = 2) => {
+  if (!name) return "U"
+
+  const parts = name.trim().split(/\s+/).filter(Boolean)
+
+  if (parts.length === 0) return "U"
+
+  return parts
+    .slice(0, letters)
+    .map((word) => word[0].toUpperCase())
+    .join("")
+}

@@ -1,23 +1,16 @@
 "use server"
 
 import { cookies } from "next/headers"
-import { SESSION_TOKEN_KEY } from "./config"
+import { COOKIE_DEFAULT_CONFIG, SESSION_TOKEN_KEY } from "./config"
 import { redirect } from "next/navigation"
 import { logout } from "@/features/auth/actions"
 
 // Saving Token
-export async function setAuthToken(
-  token: string,
-  options?: { expiresInDays?: number }
-) {
+export async function setAuthToken(token: string) {
   const cookieStore = await cookies()
 
   const cookieConfig = {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "strict",
-    path: "/",
-    maxAge: (options?.expiresInDays ?? 7) * 24 * 60 * 60,
+    ...COOKIE_DEFAULT_CONFIG,
     ...(!token && { expires: new Date(0), maxAge: 0 })
   } as const
 

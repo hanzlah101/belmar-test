@@ -3,8 +3,8 @@ import { redirect } from "@/i18n/navigation"
 import { InitializeAuthProvider } from "@/providers/InitializeAuthProvider"
 import { getUser } from "@/features/auth/actions"
 import { getLocale } from "next-intl/server"
-import DashboardSidebar from "@/features/dashboard/shared/DashboardSidebar"
-import DashboardHeader from "@/features/dashboard/shared/DashboardHeader"
+import DashboardSidebar from "@/features/dashboard/components/DashboardSidebar"
+import DashboardHeader from "@/features/dashboard/components/DashboardHeader"
 
 const DashboardRootLayout: React.FC<{ children: React.ReactNode }> = async ({
   children

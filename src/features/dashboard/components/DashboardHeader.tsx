@@ -10,6 +10,7 @@ import {
   DropdownMenuTrigger
 } from "@/components/ui/dropdown-menu"
 import { useRouter } from "@/i18n/navigation"
+import { getInitials } from "@/lib/utils"
 import { useAuthStore } from "@/stores/auth-store"
 import { ChevronDown, LogOut, User } from "lucide-react"
 
@@ -23,12 +24,7 @@ const DashboardHeader: React.FC = () => {
     router.push("/login")
   }
 
-  const initials =
-    user?.name
-      ?.split(" ")
-      .map((n) => n[0])
-      .join("")
-      .toUpperCase() || "U"
+  const initials = getInitials(user?.name)
 
   return (
     <header className="sticky top-0 z-30 h-16 border-border border-b bg-card backdrop-blur-sm">
