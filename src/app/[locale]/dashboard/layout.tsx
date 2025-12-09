@@ -21,17 +21,21 @@ const DashboardRootLayout: React.FC<{ children: React.ReactNode }> = async ({
 
   if (!(response.success && response.user)) {
     await removeAuthToken()
-    redirect({ href: "/auth/login", locale: locale || "en" })
+    redirect({ href: "/login", locale: locale || "en" })
     return
   }
 
   return (
     <InitializeAuthProvider user={response.user} token={token}>
-      <div className="flex">
+      <div className="flex h-screen overflow-hidden">
         <DashboardSidebar isPatient={response.user.role === "PATIENT"} />
-        <main className="flex-1">
+
+        {/* Right side */}
+        <main className="flex h-screen flex-1 flex-col">
           <DashboardHeader />
-          {children}
+
+          {/* Scrollable content */}
+          <div className="flex-1 overflow-y-auto p-4 md:p-6">{children}</div>
         </main>
       </div>
     </InitializeAuthProvider>

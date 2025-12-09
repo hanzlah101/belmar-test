@@ -15,7 +15,6 @@ import {
   SelectValue
 } from "@/components/ui/select"
 import { cn } from "@/lib/utils"
-import type { ReactNode } from "react"
 import type { Control, FieldValues, Path } from "react-hook-form"
 
 interface Option {
@@ -30,7 +29,6 @@ interface FormSelectFieldProps<T extends FieldValues> {
   control: Control<T>
   placeholder?: string
   options: Option[]
-  icon?: ReactNode
   error?: boolean
   disabled?: boolean
 }
@@ -56,7 +54,7 @@ const FormSelectField = <T extends FieldValues>({
 
         <Select
           onValueChange={field.onChange}
-          defaultValue={field.value}
+          value={field.value}
           disabled={disabled}
         >
           <FormControl

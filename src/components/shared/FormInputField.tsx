@@ -94,8 +94,7 @@ const FormInputField = <T extends FieldValues>({
                   {...field}
                 />
               )}
-
-              {type === "password" && (
+              {type === "password" && !isTextArea && (
                 <Button
                   type="button"
                   variant="ghost"

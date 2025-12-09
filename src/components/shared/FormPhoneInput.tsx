@@ -61,9 +61,8 @@ const FormPhoneInput = <T extends FieldValues>({
                 onBlur={() => setFocused(false)}
                 className={cn(
                   "!h-8.5 !py-0 w-full bg-transparent px-1 text-base md:text-sm",
-                  // Remove ALL borders, rings & outlines
-                  "!focus:border-none border-none outline-none !focus:outline-none! !focus:ring-0! ring-0",
-                  "!focus-within:border-none! !focus-within:outline-none !focus-within:ring-0!"
+                  "focus:!border-none focus:!outline-none focus:!ring-0 border-none outline-none ring-0",
+                  "focus-within:!border-none focus-within:!outline-none focus-within:!ring-0"
                 )}
               />
             </div>
