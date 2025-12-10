@@ -4,10 +4,10 @@ import { api } from "@/lib/api"
 import type {
   ForgotPasswordSchemaType,
   LoginSchemaType,
-  OtpSchemaType,
   ResetPasswordSchemaType,
   SignupSchemaType
 } from "./validations"
+import type { OtpSchemaType } from "@/shared/schema"
 
 export const login = async (data: LoginSchemaType) => {
   const payload = data.email

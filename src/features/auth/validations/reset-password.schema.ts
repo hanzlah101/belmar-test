@@ -1,6 +1,6 @@
 import { useTranslations } from "next-intl"
 import { z } from "zod"
-import { passwordField, validatePasswordMatch } from "./shared"
+import { passwordField, validatePasswordMatch } from "@/shared/schema"
 
 export function useResetPasswordSchema() {
   const t = useTranslations("AuthPage")

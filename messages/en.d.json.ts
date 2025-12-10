@@ -15,7 +15,7 @@ declare const messages: {
     "phoneNumber": "Phone Number",
     "phonePlaceholder": "+1 (555) 000-0000",
     "password": "Password",
-    "passwordPlaceholder": "••••••••",
+    "passwordPlaceholder": "Enter your password",
     "confirmPassword": "Confirm Password",
     "confirmPasswordPlaceholder": "Re-enter your password",
     "name": "Full Name",
@@ -93,7 +93,7 @@ declare const messages: {
 
     "login_success": "Login successful.",
     "otp_verified": "OTP verified successfully.",
-    "invalid_credentials": "Incorrect email/phone or password.",
+    "invalid_credentials": "Incorrect Credentials.",
     "account_not_verified": "Your account is not verified. Please verify first.",
     "otp_failed": "The OTP you entered is incorrect.",
 
@@ -101,7 +101,7 @@ declare const messages: {
     "otp_expired": "Your OTP has expired. Please request a new one.",
 
     "reset_link_sent": "Password reset link sent successfully.",
-    "not_allowed": "You are not allowed to perform this action.",
+    "not_allowed": "You are not allowed to perform this action. Please contact the administrator.",
     "token_verified": "Reset token verified successfully.",
     "invalid_token": "This reset token is invalid or has expired.",
     "password_reset_success": "Password has been reset successfully.",
@@ -109,7 +109,12 @@ declare const messages: {
     "reset_link_sent_title": "Password reset link sent",
     "reset_link_sent_description": "We have sent a secure reset link to {identifier}. Please check your inbox.",
     "reset_link_sent_go_to_login": "Go to login",
-    "reset_link_sent_create_account": "Create a new account"
+    "reset_link_sent_create_account": "Create a new account",
+    "genderOptions": {
+      "male": "Male",
+      "female": "Female",
+      "other": "Other"
+    }
   },
   "Dashboard": {
     "title": "Dashboard",
@@ -130,7 +135,83 @@ declare const messages: {
     "recentActivityDescription": "View your latest actions and updates",
     "statistics": "Statistics",
     "statisticsDescription": "Overview of your account metrics and data",
-    "logout": "Logout"
+    "logout": "Logout",
+    "personalInfo": {
+      "nameRequired": "Name is required",
+      "genderRequired": "Gender is required",
+      "ageRequired": "Age is required",
+      "ageMustBeNumber": "Age must be a number",
+      "ageRange": "Age must be between 1 and 150"
+    },
+    "profile": {
+      "title": "Personal Information",
+      "description": "Update your basic information",
+      "nameLabel": "Full Name",
+      "namePlaceholder": "Enter your full name",
+      "genderLabel": "Gender",
+      "genderPlaceholder": "Select gender",
+      "ageLabel": "Age",
+      "agePlaceholder": "Enter your age",
+      "save": "Save Changes",
+      "genderOptions": {
+        "male": "Male",
+        "female": "Female",
+        "other": "Other"
+      }
+    },
+    "profilePicture": {
+      "cardTitle": "Profile Picture",
+      "cardDescription": "Update your profile photo",
+      "uploadButton": "Upload New Photo",
+      "dialogTitle": "Upload Profile Picture",
+      "chooseImage": "Choose Image",
+      "upload": "Upload",
+      "uploading": "Uploading… {progress}%",
+      "cancel": "Cancel",
+      "maxSizeNote": "Max 5MB. Recommended 400×400px",
+      "fileTooLarge": "File size exceeds 5MB limit.",
+      "invalidType": "Only PNG, JPG, or WEBP images are allowed."
+    },
+    "contactInfo": {
+      "title": "Contact Information",
+      "description": "Update your contact information here.",
+      "emailLabel": "Email",
+      "phoneLabel": "Mobile Number",
+      "notSet": "Not set",
+      "edit": "Edit",
+      "otpTitle": "Verify OTP",
+      "otpDescription": "Enter the OTP sent to {identifier}",
+      "otpButton": "Verify",
+      "dialog": {
+        "changeEmailTitle": "Change Email",
+        "changePhoneTitle": "Change Phone Number",
+        "newEmailLabel": "New Email",
+        "newEmailPlaceholder": "example@email.com",
+        "newPhoneLabel": "New Phone Number",
+        "newPhonePlaceholder": "+123456789",
+        "cancel": "Cancel",
+        "update": "Update"
+      },
+      "errors": {
+        "invalidEmail": "Enter a valid email",
+        "invalidPhone": "Invalid phone number"
+      }
+    },
+    "changePassword": {
+      "title": "Change Password",
+      "description": "Update your account password securely.",
+      "currentPasswordLabel": "Current Password",
+      "currentPasswordPlaceholder": "Enter current password",
+      "newPasswordLabel": "New Password",
+      "newPasswordPlaceholder": "Enter new password",
+      "confirmPasswordLabel": "Confirm Password",
+      "confirmPasswordPlaceholder": "Re-enter new password",
+      "updatePassword": "Update Password",
+      "required": "This field is required.",
+      "minLength": "Password must be at least {min} characters.",
+      "tooWeak": "Your password is too weak.",
+      "passwordMismatch": "Passwords do not match."
+    }
   }
 };
 export default messages;

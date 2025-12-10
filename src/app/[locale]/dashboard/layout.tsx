@@ -18,7 +18,6 @@ const DashboardRootLayout = async ({ children }: DashboardRootLayoutProps) => {
   }
 
   const response = await getUser(token)
-
   if (!(response.success && response.user)) {
     await removeAuthToken()
     return
@@ -29,11 +28,8 @@ const DashboardRootLayout = async ({ children }: DashboardRootLayoutProps) => {
       <div className="flex h-screen overflow-hidden">
         <DashboardSidebar isPatient={response.user.role === "PATIENT"} />
 
-        {/* Right side */}
         <main className="flex h-screen flex-1 flex-col">
           <DashboardHeader />
-
-          {/* Scrollable content */}
           <div className="flex-1 overflow-y-auto p-4 md:p-6">{children}</div>
         </main>
       </div>

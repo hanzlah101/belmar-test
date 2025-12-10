@@ -7,7 +7,7 @@ import {
   FormLabel,
   FormMessage,
   FormControl
-} from "@/components/ui/form"
+} from "@/shared/components/ui/form"
 
 import PhoneInput from "react-phone-number-input/react-hook-form"
 import "react-phone-number-input/style.css"
@@ -48,8 +48,8 @@ const FormPhoneInput = <T extends FieldValues>({
             <div
               className={cn(
                 "rounded-md border bg-transparent px-2 transition-all",
-                focused && "border-ring ring-3 ring-ring/50",
-                error && "border-red-600 ring-red-300"
+                focused && "border-ring ring-[0.5px] ring-ring/50",
+                !focused &&error && "border-red-600 ring-red-300"
               )}
             >
               <PhoneInput

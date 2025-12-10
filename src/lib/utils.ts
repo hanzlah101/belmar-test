@@ -2,6 +2,8 @@ import { type ClassValue, clsx } from "clsx"
 import type { FieldValues, Path, UseFormReturn } from "react-hook-form"
 import { twMerge } from "tailwind-merge"
 
+const SPACE_REGEX = /\s+/
+
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs))
 }
@@ -27,7 +29,7 @@ export const applyFieldErrors = <T extends FieldValues>(
 export const getInitials = (name?: string | null, letters = 2) => {
   if (!name) return "U"
 
-  const parts = name.trim().split(/\s+/).filter(Boolean)
+  const parts = name.trim().split(SPACE_REGEX).filter(Boolean)
 
   if (parts.length === 0) return "U"
 

@@ -8,19 +8,18 @@ import {
   InputOTP,
   InputOTPGroup,
   InputOTPSlot
-} from "@/components/ui/input-otp"
+} from "@/shared/components/ui/input-otp"
 import {
   FormControl,
   FormField,
   FormItem,
   FormLabel,
   FormMessage
-} from "@/components/ui/form"
+} from "@/shared/components/ui/form"
 import AuthLayout from "./AuthLayout"
-import { type OtpSchemaType, useOtpSchema } from "../validations"
+import { type OtpSchemaType, useOtpSchema } from "@/shared/schema"
 
 interface OtpFormProps {
-  otpToken: string
   title: string
   description?: string
   buttonText: string
@@ -30,7 +29,6 @@ interface OtpFormProps {
 }
 
 const OtpForm: React.FC<OtpFormProps> = ({
-  otpToken: _otpToken,
   title,
   description,
   buttonText,

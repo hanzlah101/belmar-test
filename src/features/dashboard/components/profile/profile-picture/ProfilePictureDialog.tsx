@@ -1,6 +1,7 @@
 "use client"
 
 import React, { useEffect } from "react"
+import { useTranslations } from "next-intl"
 import {
   Dialog,
   DialogContent,
@@ -8,12 +9,16 @@ import {
   DialogFooter,
   DialogTitle,
   DialogClose
-} from "@/components/ui/dialog"
-import { Button } from "@/components/ui/button"
-import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar"
+} from "@/shared/components/ui/dialog"
+import { Button } from "@/shared/components/ui/button"
+import {
+  Avatar,
+  AvatarImage,
+  AvatarFallback
+} from "@/shared/components/ui/avatar"
 import { getInitials } from "@/lib/utils"
 import { useAuthStore } from "@/stores/auth-store"
-import { Progress } from "@/components/ui/progress"
+import { Progress } from "@/shared/components/ui/progress"
 import {
   PROFILE_PICTURE_ALLOWED_FILE_TYPES,
   PROFILE_PICTURE_MAX_FILE_SIZE
@@ -28,6 +33,7 @@ const ProfilePictureDialog: React.FC<ProfilePictureDialogProps> = ({
   open,
   onOpenChange
 }) => {
+  const t = useTranslations("Dashboard.profilePicture")
   const user = useAuthStore((s) => s.user)
   const setUser = useAuthStore((s) => s.setUser)
   const fileInputRef = React.useRef<HTMLInputElement>(null)
@@ -49,13 +55,13 @@ const ProfilePictureDialog: React.FC<ProfilePictureDialogProps> = ({
     if (!selected) return
 
     if (selected.size > PROFILE_PICTURE_MAX_FILE_SIZE) {
-      setError("File size exceeds 5MB limit.")
+      setError(t("fileTooLarge"))
       return
     }
 
     const allowed = PROFILE_PICTURE_ALLOWED_FILE_TYPES
     if (!allowed.includes(selected.type)) {
-      setError("Only PNG, JPG, or WEBP images are allowed.")
+      setError(t("invalidType"))
       return
     }
 
@@ -108,7 +114,7 @@ const ProfilePictureDialog: React.FC<ProfilePictureDialogProps> = ({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-sm">
         <DialogHeader>
-          <DialogTitle>Upload Profile Picture</DialogTitle>
+          <DialogTitle>{t("dialogTitle")}</DialogTitle>
         </DialogHeader>
 
         <div className="flex flex-col items-center gap-4 py-4">
@@ -129,7 +135,7 @@ const ProfilePictureDialog: React.FC<ProfilePictureDialogProps> = ({
           />
 
           <Button variant="outline" onClick={selectFile} disabled={loading}>
-            Choose Image
+            {t("chooseImage")}
           </Button>
 
           {error && <p className="text-red-500 text-sm">{error}</p>}
@@ -138,25 +144,25 @@ const ProfilePictureDialog: React.FC<ProfilePictureDialogProps> = ({
             <div className="w-full">
               <Progress value={progress} className="h-2" />
               <p className="mt-1 text-center text-muted-foreground text-xs">
-                Uploading… {progress}%
+                {t("uploading", { progress: String(progress) })}
               </p>
             </div>
           )}
 
-          <p class-name="text-muted-foreground text-xs">
-            Max 5MB. Recommended 400×400px
-          </p>
+          <p className="text-muted-foreground text-xs">{t("maxSizeNote")}</p>
         </div>
 
         <DialogFooter className="flex justify-between">
           <DialogClose asChild>
             <Button variant="secondary" disabled={loading}>
-              Cancel
+              {t("cancel")}
             </Button>
           </DialogClose>
 
           <Button onClick={simulateUpload} disabled={!file || loading}>
-            {loading ? "Uploading…" : "Upload"}
+            {loading
+              ? t("uploading", { progress: String(progress) })
+              : t("upload")}
           </Button>
         </DialogFooter>
       </DialogContent>

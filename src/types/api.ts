@@ -60,11 +60,7 @@ export type ApiRoutes = OpenAPIHono<
             }
           | {
               input: {}
-              output: {
-                success: false
-                code: "internal_error"
-                message: string
-              }
+              output: { success: false; code: "unauthorized"; message: string }
               outputFormat: "json"
               status: 401
             }
@@ -87,8 +83,8 @@ export type ApiRoutes = OpenAPIHono<
                 json: {
                   name: string
                   age: number
-                  password: string
                   gender: "male" | "female" | "other"
+                  password: string
                   email?: string | undefined
                   phone?: string | undefined
                   profilePic?: string | undefined
@@ -107,8 +103,8 @@ export type ApiRoutes = OpenAPIHono<
                 json: {
                   name: string
                   age: number
-                  password: string
                   gender: "male" | "female" | "other"
+                  password: string
                   email?: string | undefined
                   phone?: string | undefined
                   profilePic?: string | undefined
@@ -129,8 +125,8 @@ export type ApiRoutes = OpenAPIHono<
                 json: {
                   name: string
                   age: number
-                  password: string
                   gender: "male" | "female" | "other"
+                  password: string
                   email?: string | undefined
                   phone?: string | undefined
                   profilePic?: string | undefined
@@ -149,8 +145,8 @@ export type ApiRoutes = OpenAPIHono<
                 json: {
                   name: string
                   age: number
-                  password: string
                   gender: "male" | "female" | "other"
+                  password: string
                   email?: string | undefined
                   phone?: string | undefined
                   profilePic?: string | undefined
@@ -253,11 +249,7 @@ export type ApiRoutes = OpenAPIHono<
         $put:
           | {
               input: {}
-              output: {
-                success: false
-                code: "internal_error"
-                message: string
-              }
+              output: { success: false; code: "unauthorized"; message: string }
               outputFormat: "json"
               status: 401
             }

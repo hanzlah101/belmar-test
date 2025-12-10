@@ -9,7 +9,7 @@ import {
   CardHeader,
   CardTitle,
   CardDescription
-} from "@/components/ui/card"
+} from "@/shared/components/ui/card"
 import { useTranslations } from "next-intl"
 
 interface ResetLinkSentProps {

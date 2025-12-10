@@ -3,7 +3,7 @@
 import { useCallback } from "react"
 
 import OtpForm from "../components/OtpForm"
-import type { OtpSchemaType } from "../validations"
+import type { OtpSchemaType } from "@/shared/schema"
 
 interface UseOtpParams {
   otpToken: string | null
@@ -27,7 +27,6 @@ export const useOtp = ({
 
     return (
       <OtpForm
-        otpToken={otpToken}
         title={title}
         description={description}
         buttonText={buttonText}

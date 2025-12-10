@@ -7,7 +7,7 @@ import { useState } from "react"
 import { useForm } from "react-hook-form"
 import { toast } from "sonner"
 
-import FormInputField from "@/components/shared/FormInputField"
+import { FormInputField } from "@/shared/components/form"
 import { Link } from "@/i18n/navigation"
 import AuthLayout from "../components/AuthLayout"
 import AuthTabs from "../components/AuthTabs"
@@ -18,11 +18,8 @@ import { login, verifyCode } from "../actions"
 import { useOtp } from "../hooks/use-otp"
 
 import { applyFieldErrors, normalizePhone } from "@/lib/utils"
-import {
-  type LoginSchemaType,
-  type OtpSchemaType,
-  useLoginSchema
-} from "../validations"
+import { type LoginSchemaType, useLoginSchema } from "../validations"
+import type { OtpSchemaType } from "@/shared/schema"
 
 const LoginFormTabs: React.FC = () => {
   const t = useTranslations("AuthPage")
@@ -47,7 +44,7 @@ const LoginFormTabs: React.FC = () => {
       if ("token" in response && response.token) {
         const user = await fetchAndSetUser(response.token)
         if (user) {
-          toast.success(t(response.code) || "OTP verified successfully")
+          toast.success(t("loginSuccess") || "OTP verified successfully")
           setOtpToken(null)
           router.push(
             user.role === "ADMIN" ? "/dashboard/admin" : "/dashboard/patient"

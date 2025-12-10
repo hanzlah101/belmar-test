@@ -2,6 +2,8 @@ import type { RefinementCtx } from "zod"
 import { z } from "zod"
 import { isValidPhoneNumber } from "react-phone-number-input"
 
+export * from "./otp.schema"
+
 export function validateEmailOrPhone(
   data: { email?: string; phone?: string },
   ctx: RefinementCtx,
