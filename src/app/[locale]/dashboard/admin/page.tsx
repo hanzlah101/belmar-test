@@ -1,1 +1,1 @@
-export { default } from "@/features/dashboard/pages/admin"
+export { default } from "@/features/admin"

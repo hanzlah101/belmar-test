@@ -7,7 +7,6 @@ import {
   Card,
   CardContent,
   CardDescription,
-  CardFooter,
   CardHeader,
   CardTitle
 } from "@/shared/components/ui/card"
@@ -75,9 +74,9 @@ const AuthLayout = <T extends Record<string, unknown>>({
           >
             {buttonText}
           </SubmitButton>
+          {footer}
         </div>
       </CardContent>
-      {!!footer && <CardFooter>{footer}</CardFooter>}
     </Card>
   </div>
 )

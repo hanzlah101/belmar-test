@@ -1,1 +1,1 @@
-export { default } from "@/features/dashboard/pages/shared/Profile"
+export { default } from "@/features/profile/pages"

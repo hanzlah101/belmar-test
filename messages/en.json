@@ -89,6 +89,7 @@
     "too_many_otp_requests": "Too many OTP requests. Please wait before trying again.",
 
     "login_success": "Login successful.",
+    "logout_success": "Logged out successfully.",
     "otp_verified": "OTP verified successfully.",
     "invalid_credentials": "Incorrect Credentials.",
     "account_not_verified": "Your account is not verified. Please verify first.",
@@ -154,7 +155,12 @@
         "male": "Male",
         "female": "Female",
         "other": "Other"
-      }
+      },
+      "update_profile_success": "Profile updated successfully.",
+      "update_profile_failed": "Failed to update profile. Please try again.",
+      "unauthorized": "You are not authorized to perform this action.",
+      "internal_error": "Something went wrong on our side. Please try again.",
+      "validation_error": "Invalid data provided. Please fix the errors and try again."
     },
     "profilePicture": {
       "cardTitle": "Profile Picture",
@@ -167,7 +173,8 @@
       "cancel": "Cancel",
       "maxSizeNote": "Max 5MB. Recommended 400×400px",
       "fileTooLarge": "File size exceeds 5MB limit.",
-      "invalidType": "Only PNG, JPG, or WEBP images are allowed."
+      "invalidType": "Only PNG, JPG, or WEBP images are allowed.",
+      "profile_picture_updated_success": "Profile picture updated successfully."
     },
     "contactInfo": {
       "title": "Contact Information",
@@ -192,7 +199,22 @@
       "errors": {
         "invalidEmail": "Enter a valid email",
         "invalidPhone": "Invalid phone number"
-      }
+      },
+
+      "email_taken": "This email is already in use.",
+      "phone_taken": "This phone number is already in use.",
+      "too_many_otp_requests": "Too many OTP requests. Please wait before trying again.",
+      "internal_error": "Something went wrong on our side. Please try again.",
+      "change_contact_success": "Contact information updated successfully.",
+      "change_contact_cancelled": "Contact change request cancelled.",
+      "validation_error": "Some fields are invalid. Please check your input and try again.",
+      "invalid_otp": "The OTP you entered is incorrect.",
+      "otp_expired": "The OTP has expired. Please request a new one.",
+      "unauthorized": "You are not authorized to perform this action.",
+      "temp_contact_mismatch": "The provided email or phone does not match the pending change request.",
+      "otp_sent": "OTP sent successfully.",
+
+      "failed_to_update_contact": "Failed to update contact. Please try again."
     },
     "changePassword": {
       "title": "Change Password",
@@ -207,7 +229,18 @@
       "required": "This field is required.",
       "minLength": "Password must be at least {min} characters.",
       "tooWeak": "Your password is too weak.",
-      "passwordMismatch": "Passwords do not match."
+      "passwordMismatch": "Passwords do not match.",
+      "change_password_success": "Password updated successfully.",
+
+      "unauthorized": "Unauthorized. Please check your credentials and try again.",
+      "internal_error": "Something went wrong on our side. Please try again.",
+      "validation_error": "Invalid data provided. Please fix the errors and try again.",
+      "same_password": "New password cannot be the same as the current password.",
+      "invalid_current_password": "Current password is incorrect.",
+      "email_taken": "This email is already in use.",
+      "phone_taken": "This phone number is already in use.",
+      "too_many_otp_requests": "Too many OTP requests. Please wait before trying again.",
+      "failed_to_update_password": "Failed to update password. Please try again."
     }
   }
 }

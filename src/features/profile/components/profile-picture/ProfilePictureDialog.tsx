@@ -23,6 +23,8 @@ import {
   PROFILE_PICTURE_ALLOWED_FILE_TYPES,
   PROFILE_PICTURE_MAX_FILE_SIZE
 } from "@/lib/config"
+import { updateProfile } from "../../actions"
+import { toast } from "sonner"
 
 interface ProfilePictureDialogProps {
   open: boolean
@@ -34,8 +36,10 @@ const ProfilePictureDialog: React.FC<ProfilePictureDialogProps> = ({
   onOpenChange
 }) => {
   const t = useTranslations("Dashboard.profilePicture")
+  const tProfile = useTranslations("Dashboard.profile")
   const user = useAuthStore((s) => s.user)
   const setUser = useAuthStore((s) => s.setUser)
+  const token = useAuthStore((s) => s.token)
   const fileInputRef = React.useRef<HTMLInputElement>(null)
 
   const [preview, setPreview] = React.useState<string | null>(
@@ -69,14 +73,17 @@ const ProfilePictureDialog: React.FC<ProfilePictureDialogProps> = ({
     setFile(selected)
   }
 
-  const simulateUpload = () => {
+  const handleChange = () => {
     if (!file) return
 
     setLoading(true)
     setProgress(0)
     setError(null)
 
-    // Fake Simulation of Upload Progress
+    // TODO : Replace with actual file upload
+    // Generating fake URL
+    const fakeUrl = `https://api.dicebear.com/7.x/avataaars/svg?seed=${(user?.name ?? "") + Date.now()}&size=400`
+
     let p = 0
     const interval = setInterval(() => {
       p += 10
@@ -85,16 +92,41 @@ const ProfilePictureDialog: React.FC<ProfilePictureDialogProps> = ({
       if (p >= 100) {
         clearInterval(interval)
 
-        setTimeout(() => {
-          if (user) {
-            setUser({
-              ...user,
-              profilePic: URL.createObjectURL(file)
-            })
-          }
+        // Calling updateProfile API
+        setTimeout(async () => {
+          try {
+            const res = await updateProfile({ profilePic: fakeUrl }, token)
 
-          onOpenChange(false)
-          setLoading(false)
+            if (res.success) {
+              if (user) {
+                setUser({
+                  ...user,
+                  profilePic: fakeUrl
+                })
+              }
+              toast.success(
+                t("profile_picture_updated_success") ||
+                  "Profile picture updated successfully"
+              )
+              onOpenChange(false)
+            } else if ("errors" in res) {
+              const errorMessage =
+                res.errors[0]?.message || "Failed to update profile picture"
+              setError(errorMessage)
+              toast.error(errorMessage)
+            } else {
+              toast.error(
+                tProfile(res.code) || "Failed to update profile picture"
+              )
+            }
+          } catch {
+            const errorMessage =
+              "An error occurred while updating your profile picture"
+            toast.error(errorMessage)
+            setError(errorMessage)
+          } finally {
+            setLoading(false)
+          }
         }, 300)
       }
     }, 120)
@@ -159,7 +191,7 @@ const ProfilePictureDialog: React.FC<ProfilePictureDialogProps> = ({
             </Button>
           </DialogClose>
 
-          <Button onClick={simulateUpload} disabled={!file || loading}>
+          <Button onClick={handleChange} disabled={!file || loading}>
             {loading
               ? t("uploading", { progress: String(progress) })
               : t("upload")}

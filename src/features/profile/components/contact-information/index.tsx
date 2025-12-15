@@ -16,50 +16,90 @@ import ChangeContactDialog from "./ChangeContactDialog"
 import OtpDialog from "./OtpDialogForm"
 import { toast } from "sonner"
 import type { OtpSchemaType } from "@/shared/schema"
+import {
+  cancelContactUpdate,
+  updateContact,
+  verifyContact
+} from "../../actions"
 
 const ContactInformation = () => {
   const t = useTranslations("Dashboard.contactInfo")
   const user = useAuthStore((s) => s.user)
+  const setUser = useAuthStore((s) => s.setUser)
+  const token = useAuthStore((s) => s.token)
   const [otpToken, setOtpToken] = useState<string | null>(null)
   const [selectedContact, setSelectedContact] = useState<
     "EMAIL" | "PHONE" | null
   >(null)
   const [identifier, setIdentifier] = useState<string>("")
+  const [pendingIdentifierType, setPendingIdentifierType] = useState<
+    "email" | "phone" | null
+  >(null)
 
-  const handleSubmit = async (values: { contact: string }) => {
-    try {
-      if (selectedContact === "EMAIL") {
-        console.log("update email", values.contact)
-      } else {
-        console.log("update phone", values.contact)
+  const handleSubmit = async (values: {
+    contact: string
+  }): Promise<
+    | { success: true }
+    | {
+        success: false
+        code?: Awaited<ReturnType<typeof updateContact>>["code"]
       }
+  > => {
+    try {
+      if (!selectedContact) return { success: false }
+
+      const identifierType = selectedContact === "EMAIL" ? "email" : "phone"
       setIdentifier(values.contact)
+      setPendingIdentifierType(identifierType)
 
-      // Fake delay to simulate API call
-      await new Promise((res) => setTimeout(res, 2000))
+      const res = await updateContact(identifierType, values.contact, token)
 
-      // TODO : Call the API to update the contact
+      if (res.success) {
+        setOtpToken(res.otpToken)
 
-      setSelectedContact(null)
-      setOtpToken("as")
+        return { success: true }
+      }
+      return { success: false, code: res.code }
     } catch (error) {
       console.error(error)
+      toast.error(t("failed_to_update_contact"))
+      return { success: false }
     }
   }
 
   const handleOtpSubmit = async (values: OtpSchemaType) => {
     try {
-      console.log("otp", values.otp)
-      // Fake delay to simulate API call
-      await new Promise((res) => setTimeout(res, 2000))
+      if (!otpToken) return
 
-      // TODO : Call the API to verify the OTP
+      if (!pendingIdentifierType) {
+        toast.error(t("failed_to_update_contact"))
+        return
+      }
 
-      setOtpToken(null)
-      toast.success("Contact updated successfully")
+      const res = await verifyContact(
+        otpToken,
+        values.otp,
+        pendingIdentifierType,
+        identifier,
+        token
+      )
+
+      if (res.success) {
+        toast.success(t(res.code))
+        if (user)
+          setUser({
+            ...user,
+            [pendingIdentifierType]: identifier
+          })
+
+        setOtpToken(null)
+        setPendingIdentifierType(null)
+      } else {
+        toast.error(t(res.code ?? "failed_to_update_contact"))
+      }
     } catch (error) {
       console.error(error)
-      toast.error("OTP verification failed")
+      toast.error(t("failed_to_update_contact"))
     }
   }
 
@@ -125,7 +165,13 @@ const ContactInformation = () => {
 
       <OtpDialog
         open={!!otpToken}
-        onOpenChange={(state) => !state && setOtpToken(null)}
+        onOpenChange={(state) => {
+          if (!state) {
+            cancelContactUpdate(token)
+            setOtpToken(null)
+            setPendingIdentifierType(null)
+          }
+        }}
         title={t("otpTitle")}
         description={t("otpDescription", {
           identifier

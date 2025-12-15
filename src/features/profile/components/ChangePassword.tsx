@@ -3,6 +3,7 @@
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useForm } from "react-hook-form"
 import { useTranslations } from "next-intl"
+import { toast } from "sonner"
 
 import {
   Card,
@@ -16,10 +17,14 @@ import { FormInputField, SubmitButton } from "@/shared/components/form"
 import {
   useChangePasswordSchema,
   type ChangePasswordSchemaType
-} from "../../validations/change-password.schema"
+} from "../validations/change-password.schema"
+import { updatePassword } from "../actions"
+import { applyFieldErrors } from "@/lib/utils"
+import { useAuthStore } from "@/stores/auth-store"
 
 const ChangePassword = () => {
   const t = useTranslations("Dashboard.changePassword")
+  const token = useAuthStore((s) => s.token)
   const changePasswordSchema = useChangePasswordSchema()
 
   const form = useForm<ChangePasswordSchemaType>({
@@ -32,18 +37,24 @@ const ChangePassword = () => {
   })
 
   const onSubmit = async (values: ChangePasswordSchemaType) => {
-    // Simulate API call
-    await new Promise((res) => setTimeout(res, 2000))
+    const res = await updatePassword(
+      values.currentPassword,
+      values.newPassword,
+      token
+    )
 
-    // TODO : Call the API to update the password
-
-    console.log("Updated password:", values)
-
-    form.reset({
-      currentPassword: "",
-      newPassword: "",
-      confirmPassword: ""
-    })
+    if (res.success) {
+      toast.success(t(res.code))
+      form.reset({
+        currentPassword: "",
+        newPassword: "",
+        confirmPassword: ""
+      })
+    } else if ("errors" in res) {
+      applyFieldErrors(form, res.errors)
+    } else {
+      toast.error(t(res.code))
+    }
   }
 
   return (

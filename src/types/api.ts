@@ -20,11 +20,16 @@ export type ApiRoutes = OpenAPIHono<
           name: string
           email: string | null
           phone: string | null
+          tempEmail: string | null
+          tempPhone: string | null
           profilePic: string | null
           age: number
           gender: "male" | "female" | "other"
+          passwordHash: string
           role: "PATIENT" | "ADMIN"
           isVerified: boolean | null
+          resetPasswordToken: string | null
+          resetPasswordTokenExpiresAt: Date | null
           createdAt: Date
           updatedAt: Date
         }
@@ -49,7 +54,7 @@ export type ApiRoutes = OpenAPIHono<
                   age: number
                   gender: "male" | "female" | "other"
                   role: "PATIENT" | "ADMIN"
-                  isVerified: boolean | null
+                  isVerified: boolean
                   createdAt: string
                   updatedAt: string
                 }
@@ -194,6 +199,27 @@ export type ApiRoutes = OpenAPIHono<
                 }
               }
               output: {
+                success: false
+                code: "validation_error"
+                message: string
+                errors: {
+                  field: string
+                  message: string
+                  code?: string | undefined
+                }[]
+              }
+              outputFormat: "json"
+              status: 422
+            }
+          | {
+              input: {
+                json: {
+                  password: string
+                  email?: string | undefined
+                  phone?: string | undefined
+                }
+              }
+              output: {
                 success: true
                 code: "login_success" | "otp_verified"
                 token: string
@@ -221,27 +247,6 @@ export type ApiRoutes = OpenAPIHono<
               }
               outputFormat: "json"
               status: 400
-            }
-          | {
-              input: {
-                json: {
-                  password: string
-                  email?: string | undefined
-                  phone?: string | undefined
-                }
-              }
-              output: {
-                success: false
-                code: "validation_error"
-                message: string
-                errors: {
-                  field: string
-                  message: string
-                  code?: string | undefined
-                }[]
-              }
-              outputFormat: "json"
-              status: 422
             }
       }
     } & {
@@ -279,8 +284,9 @@ export type ApiRoutes = OpenAPIHono<
                   token: string
                   purpose:
                     | "email_verification"
-                    | "password_change"
                     | "phone_verification"
+                    | "email_change_verification"
+                    | "phone_change_verification"
                 }
               } & { json: { code: string } }
               output: {
@@ -297,8 +303,33 @@ export type ApiRoutes = OpenAPIHono<
                   token: string
                   purpose:
                     | "email_verification"
-                    | "password_change"
                     | "phone_verification"
+                    | "email_change_verification"
+                    | "phone_change_verification"
+                }
+              } & { json: { code: string } }
+              output: {
+                success: false
+                code: "validation_error"
+                message: string
+                errors: {
+                  field: string
+                  message: string
+                  code?: string | undefined
+                }[]
+              }
+              outputFormat: "json"
+              status: 422
+            }
+          | {
+              input: {
+                query: {
+                  token: string
+                  purpose:
+                    | "email_verification"
+                    | "phone_verification"
+                    | "email_change_verification"
+                    | "phone_change_verification"
                 }
               } & { json: { code: string } }
               output: {
@@ -316,8 +347,9 @@ export type ApiRoutes = OpenAPIHono<
                   token: string
                   purpose:
                     | "email_verification"
-                    | "password_change"
                     | "phone_verification"
+                    | "email_change_verification"
+                    | "phone_change_verification"
                 }
               } & { json: { code: string } }
               output: {
@@ -327,25 +359,6 @@ export type ApiRoutes = OpenAPIHono<
               }
               outputFormat: "json"
               status: 400
-            }
-          | {
-              input: {
-                query: {
-                  token: string
-                  purpose:
-                    | "email_verification"
-                    | "password_change"
-                    | "phone_verification"
-                }
-              } & { json: { code: string } }
-              output: {
-                success: false
-                code: "validation_error"
-                message: string
-                errors: { field: string; message: string }[]
-              }
-              outputFormat: "json"
-              status: 422
             }
       }
     } & {
@@ -368,6 +381,23 @@ export type ApiRoutes = OpenAPIHono<
                 json: { email?: string | undefined; phone?: string | undefined }
               }
               output: {
+                success: false
+                code: "validation_error"
+                message: string
+                errors: {
+                  field: string
+                  message: string
+                  code?: string | undefined
+                }[]
+              }
+              outputFormat: "json"
+              status: 422
+            }
+          | {
+              input: {
+                json: { email?: string | undefined; phone?: string | undefined }
+              }
+              output: {
                 success: true
                 code: "reset_link_sent"
                 message: string
@@ -382,19 +412,6 @@ export type ApiRoutes = OpenAPIHono<
               output: { success: false; code: "not_allowed"; message: string }
               outputFormat: "json"
               status: 403
-            }
-          | {
-              input: {
-                json: { email?: string | undefined; phone?: string | undefined }
-              }
-              output: {
-                success: false
-                code: "validation_error"
-                message: string
-                errors: { field: string; message: string }[]
-              }
-              outputFormat: "json"
-              status: 422
             }
       }
     } & {
@@ -412,6 +429,21 @@ export type ApiRoutes = OpenAPIHono<
             }
           | {
               input: { query: { token: string } }
+              output: {
+                success: false
+                code: "validation_error"
+                message: string
+                errors: {
+                  field: string
+                  message: string
+                  code?: string | undefined
+                }[]
+              }
+              outputFormat: "json"
+              status: 422
+            }
+          | {
+              input: { query: { token: string } }
               output: { success: true; code: "token_verified"; message: string }
               outputFormat: "json"
               status: 200
@@ -421,17 +453,6 @@ export type ApiRoutes = OpenAPIHono<
               output: { success: false; code: "invalid_token"; message: string }
               outputFormat: "json"
               status: 400
-            }
-          | {
-              input: { query: { token: string } }
-              output: {
-                success: false
-                code: "validation_error"
-                message: string
-                errors: { field: string; message: string }[]
-              }
-              outputFormat: "json"
-              status: 422
             }
       }
     } & {
@@ -454,6 +475,23 @@ export type ApiRoutes = OpenAPIHono<
                 json: { password: string }
               }
               output: {
+                success: false
+                code: "validation_error"
+                message: string
+                errors: {
+                  field: string
+                  message: string
+                  code?: string | undefined
+                }[]
+              }
+              outputFormat: "json"
+              status: 422
+            }
+          | {
+              input: { query: { token: string } } & {
+                json: { password: string }
+              }
+              output: {
                 success: true
                 code: "password_reset_success"
                 message: string
@@ -469,22 +507,463 @@ export type ApiRoutes = OpenAPIHono<
               outputFormat: "json"
               status: 400
             }
-          | {
-              input: { query: { token: string } } & {
-                json: { password: string }
-              }
-              output: {
-                success: false
-                code: "validation_error"
-                message: string
-                errors: { field: string; message: string }[]
-              }
-              outputFormat: "json"
-              status: 422
-            }
       }
     },
     "/auth"
   >,
   "/"
->
+> &
+  OpenAPIHono<
+    {
+      Variables: {
+        session: {
+          id: string
+          createdAt: Date
+          token: string
+          userId: string
+          isRevoked: boolean | null
+          expiresAt: Date
+        } & {
+          user: {
+            id: string
+            name: string
+            email: string | null
+            phone: string | null
+            tempEmail: string | null
+            tempPhone: string | null
+            profilePic: string | null
+            age: number
+            gender: "male" | "female" | "other"
+            passwordHash: string
+            role: "PATIENT" | "ADMIN"
+            isVerified: boolean | null
+            resetPasswordToken: string | null
+            resetPasswordTokenExpiresAt: Date | null
+            createdAt: Date
+            updatedAt: Date
+          }
+        }
+      }
+    },
+    MergeSchemaPath<
+      {
+        "/password": {
+          $put:
+            | {
+                input: {
+                  json: { currentPassword: string; newPassword: string }
+                }
+                output: {
+                  success: false
+                  code: "unauthorized"
+                  message: string
+                }
+                outputFormat: "json"
+                status: 401
+              }
+            | {
+                input: {
+                  json: { currentPassword: string; newPassword: string }
+                }
+                output: {
+                  success: false
+                  code: "internal_error"
+                  message: string
+                }
+                outputFormat: "json"
+                status: 500
+              }
+            | {
+                input: {
+                  json: { currentPassword: string; newPassword: string }
+                }
+                output: {
+                  success: false
+                  code: "validation_error"
+                  message: string
+                  errors: {
+                    field: string
+                    message: string
+                    code?: string | undefined
+                  }[]
+                }
+                outputFormat: "json"
+                status: 422
+              }
+            | {
+                input: {
+                  json: { currentPassword: string; newPassword: string }
+                }
+                output: {
+                  success: true
+                  code: "change_password_success"
+                  message: string
+                }
+                outputFormat: "json"
+                status: 200
+              }
+            | {
+                input: {
+                  json: { currentPassword: string; newPassword: string }
+                }
+                output: {
+                  success: false
+                  code: "same_password" | "invalid_current_password"
+                  message: string
+                }
+                outputFormat: "json"
+                status: 400
+              }
+        }
+      } & {
+        "/contact": {
+          $put:
+            | {
+                input: {
+                  json: {
+                    email?: string | undefined
+                    phone?: string | undefined
+                  }
+                }
+                output: {
+                  success: false
+                  code: "unauthorized"
+                  message: string
+                }
+                outputFormat: "json"
+                status: 401
+              }
+            | {
+                input: {
+                  json: {
+                    email?: string | undefined
+                    phone?: string | undefined
+                  }
+                }
+                output: {
+                  success: false
+                  code: "internal_error"
+                  message: string
+                }
+                outputFormat: "json"
+                status: 500
+              }
+            | {
+                input: {
+                  json: {
+                    email?: string | undefined
+                    phone?: string | undefined
+                  }
+                }
+                output: {
+                  success: false
+                  code: "validation_error"
+                  message: string
+                  errors: {
+                    field: string
+                    message: string
+                    code?: string | undefined
+                  }[]
+                }
+                outputFormat: "json"
+                status: 422
+              }
+            | {
+                input: {
+                  json: {
+                    email?: string | undefined
+                    phone?: string | undefined
+                  }
+                }
+                output: {
+                  success: true
+                  code: "otp_sent"
+                  message: string
+                  otpToken: string
+                }
+                outputFormat: "json"
+                status: 200
+              }
+            | {
+                input: {
+                  json: {
+                    email?: string | undefined
+                    phone?: string | undefined
+                  }
+                }
+                output: {
+                  success: false
+                  code: "too_many_otp_requests" | "email_taken" | "phone_taken"
+                  message: string
+                }
+                outputFormat: "json"
+                status: 400
+              }
+        }
+      } & {
+        "/contact/cancel": {
+          $put:
+            | {
+                input: {}
+                output: {
+                  success: false
+                  code: "unauthorized"
+                  message: string
+                }
+                outputFormat: "json"
+                status: 401
+              }
+            | {
+                input: {}
+                output: {
+                  success: false
+                  code: "internal_error"
+                  message: string
+                }
+                outputFormat: "json"
+                status: 500
+              }
+            | {
+                input: {}
+                output: {
+                  success: true
+                  code: "change_contact_cancelled"
+                  message: string
+                }
+                outputFormat: "json"
+                status: 200
+              }
+        }
+      } & {
+        "/contact/verify-otp": {
+          $put:
+            | {
+                input: {
+                  query: {
+                    token: string
+                    purpose:
+                      | "email_verification"
+                      | "phone_verification"
+                      | "email_change_verification"
+                      | "phone_change_verification"
+                  }
+                } & {
+                  json: {
+                    code: string
+                    email?: string | undefined
+                    phone?: string | undefined
+                  }
+                }
+                output: {
+                  success: false
+                  code: "unauthorized"
+                  message: string
+                }
+                outputFormat: "json"
+                status: 401
+              }
+            | {
+                input: {
+                  query: {
+                    token: string
+                    purpose:
+                      | "email_verification"
+                      | "phone_verification"
+                      | "email_change_verification"
+                      | "phone_change_verification"
+                  }
+                } & {
+                  json: {
+                    code: string
+                    email?: string | undefined
+                    phone?: string | undefined
+                  }
+                }
+                output: {
+                  success: false
+                  code: "internal_error"
+                  message: string
+                }
+                outputFormat: "json"
+                status: 500
+              }
+            | {
+                input: {
+                  query: {
+                    token: string
+                    purpose:
+                      | "email_verification"
+                      | "phone_verification"
+                      | "email_change_verification"
+                      | "phone_change_verification"
+                  }
+                } & {
+                  json: {
+                    code: string
+                    email?: string | undefined
+                    phone?: string | undefined
+                  }
+                }
+                output: {
+                  success: false
+                  code: "validation_error"
+                  message: string
+                  errors: {
+                    field: string
+                    message: string
+                    code?: string | undefined
+                  }[]
+                }
+                outputFormat: "json"
+                status: 422
+              }
+            | {
+                input: {
+                  query: {
+                    token: string
+                    purpose:
+                      | "email_verification"
+                      | "phone_verification"
+                      | "email_change_verification"
+                      | "phone_change_verification"
+                  }
+                } & {
+                  json: {
+                    code: string
+                    email?: string | undefined
+                    phone?: string | undefined
+                  }
+                }
+                output: {
+                  success: true
+                  code: "change_contact_success"
+                  message: string
+                }
+                outputFormat: "json"
+                status: 200
+              }
+            | {
+                input: {
+                  query: {
+                    token: string
+                    purpose:
+                      | "email_verification"
+                      | "phone_verification"
+                      | "email_change_verification"
+                      | "phone_change_verification"
+                  }
+                } & {
+                  json: {
+                    code: string
+                    email?: string | undefined
+                    phone?: string | undefined
+                  }
+                }
+                output: {
+                  success: false
+                  code: "invalid_otp" | "otp_expired" | "temp_contact_mismatch"
+                  message: string
+                }
+                outputFormat: "json"
+                status: 400
+              }
+        }
+      } & {
+        "/": {
+          $put:
+            | {
+                input: {
+                  json: {
+                    name?: string | undefined
+                    age?: number | undefined
+                    gender?: "male" | "female" | "other" | undefined
+                    profilePic?: string | undefined
+                  }
+                }
+                output: {
+                  success: false
+                  code: "unauthorized"
+                  message: string
+                }
+                outputFormat: "json"
+                status: 401
+              }
+            | {
+                input: {
+                  json: {
+                    name?: string | undefined
+                    age?: number | undefined
+                    gender?: "male" | "female" | "other" | undefined
+                    profilePic?: string | undefined
+                  }
+                }
+                output: {
+                  success: false
+                  code: "internal_error"
+                  message: string
+                }
+                outputFormat: "json"
+                status: 500
+              }
+            | {
+                input: {
+                  json: {
+                    name?: string | undefined
+                    age?: number | undefined
+                    gender?: "male" | "female" | "other" | undefined
+                    profilePic?: string | undefined
+                  }
+                }
+                output: {
+                  success: false
+                  code: "validation_error"
+                  message: string
+                  errors: {
+                    field: string
+                    message: string
+                    code?: string | undefined
+                  }[]
+                }
+                outputFormat: "json"
+                status: 422
+              }
+            | {
+                input: {
+                  json: {
+                    name?: string | undefined
+                    age?: number | undefined
+                    gender?: "male" | "female" | "other" | undefined
+                    profilePic?: string | undefined
+                  }
+                }
+                output: {
+                  success: true
+                  code: "update_profile_success"
+                  message: string
+                }
+                outputFormat: "json"
+                status: 200
+              }
+            | {
+                input: {
+                  json: {
+                    name?: string | undefined
+                    age?: number | undefined
+                    gender?: "male" | "female" | "other" | undefined
+                    profilePic?: string | undefined
+                  }
+                }
+                output: {
+                  success: false
+                  code: "update_profile_failed"
+                  message: string
+                }
+                outputFormat: "json"
+                status: 400
+              }
+        }
+      },
+      "/user"
+    >,
+    "/"
+  >

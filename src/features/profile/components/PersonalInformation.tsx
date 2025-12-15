@@ -22,48 +22,59 @@ import { useAuthStore } from "@/stores/auth-store"
 import {
   usePersonalInformationSchema,
   type PersonalInformationSchemaType
-} from "../../validations/personal-information.schema"
+} from "../validations/personal-information.schema"
+import { updateProfile } from "../actions"
+import { toast } from "sonner"
+import { applyFieldErrors } from "@/lib/utils"
 
 const PersonalInformation = () => {
   const t = useTranslations("Dashboard.profile")
   const personalInfoSchema = usePersonalInformationSchema()
   const user = useAuthStore((s) => s.user)
   const setUser = useAuthStore((s) => s.setUser)
+  const token = useAuthStore((s) => s.token)
 
   const form = useForm<PersonalInformationSchemaType>({
     resolver: zodResolver(personalInfoSchema),
     defaultValues: {
-      name: user?.name ?? "",
-      gender: user?.gender ?? "male",
-      age: user?.age ? String(user.age) : ""
+      name: "",
+      gender: "male",
+      age: ""
     }
   })
 
   useEffect(() => {
-    form.reset({
-      name: user?.name ?? "",
-      gender: user?.gender ?? "male",
-      age: user?.age ? String(user.age) : ""
-    })
+    if (user) {
+      form.setValue("name", user.name)
+      form.setValue("gender", user.gender)
+      form.setValue("age", user.age.toString())
+    }
   }, [user, form])
 
   const onSubmit = async (values: PersonalInformationSchemaType) => {
     const ageNumber = Number(values.age)
 
-    // Fake delay to simulate API call
-    await new Promise((resolve) => setTimeout(resolve, 1500))
-
-    // TODO : IMPLEMENT API CALL TO UPDATE PERSONAL INFORMATION
-    if (user) {
-      setUser({
-        ...user,
-        name: values.name,
-        gender: values.gender,
-        age: Number.isNaN(ageNumber) ? user.age : ageNumber
-      })
+    const res = await updateProfile({ ...values, age: ageNumber }, token)
+    if (res.success) {
+      if (user) {
+        setUser({
+          ...user,
+          name: values.name,
+          gender: values.gender,
+          age: Number.isNaN(ageNumber) ? user.age : ageNumber
+        })
+      }
+      form.reset(values)
+      toast.success(t(res.code) || "Profile updated successfully")
+      return
     }
 
-    form.reset(values)
+    if ("errors" in res) {
+      applyFieldErrors(form, res.errors)
+      return
+    }
+
+    toast.error(t(res.code) || "Failed to update profile")
   }
 
   return (

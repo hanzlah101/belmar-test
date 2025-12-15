@@ -16,7 +16,7 @@ import {
 import {
   useUpdateEmailSchema,
   useUpdatePhoneSchema
-} from "@/features/dashboard/validations/update-contact.schema"
+} from "@/features/profile/validations/update-contact.schema"
 import {
   FormInputField,
   FormPhoneInput,
@@ -24,12 +24,17 @@ import {
 } from "@/shared/components/form"
 import { Button } from "@/shared/components/ui/button"
 import { Form } from "@/shared/components/ui/form"
+import type { updateContact } from "../../actions"
+import { toast } from "sonner"
 
 interface ChangeContactDialogProps {
   open: boolean
   onOpenChange: (open: boolean) => void
   variant: "EMAIL" | "PHONE"
-  onSubmit: (values: { contact: string }) => Promise<void> | void
+  onSubmit: (values: { contact: string }) => Promise<{
+    code?: Awaited<ReturnType<typeof updateContact>>["code"]
+    success: boolean
+  }>
 }
 
 const ChangeContactDialog: React.FC<ChangeContactDialogProps> = ({
@@ -39,6 +44,7 @@ const ChangeContactDialog: React.FC<ChangeContactDialogProps> = ({
   onSubmit
 }) => {
   const t = useTranslations("Dashboard.contactInfo.dialog")
+  const t2 = useTranslations("Dashboard.contactInfo")
   const updateEmailSchema = useUpdateEmailSchema()
   const updatePhoneSchema = useUpdatePhoneSchema()
 
@@ -50,9 +56,25 @@ const ChangeContactDialog: React.FC<ChangeContactDialogProps> = ({
   })
 
   const handleSubmit = async (values: z.infer<typeof schema>) => {
-    await onSubmit(values)
-    form.reset()
-    onOpenChange(false)
+    const res = await onSubmit(values)
+
+    if (res.success) {
+      onOpenChange(false)
+      form.reset()
+      return
+    }
+
+    if (!res.code) return toast.error(t2("failed_to_update_contact"))
+
+    const isTaken = res.code === "email_taken" || res.code === "phone_taken"
+    if (isTaken) {
+      form.setError("contact", {
+        message: t2(variant === "EMAIL" ? "email_taken" : "phone_taken")
+      })
+      return
+    }
+
+    toast.error(t2(res.code || "failed_to_update_contact"))
   }
 
   const label = variant === "EMAIL" ? t("newEmailLabel") : t("newPhoneLabel")

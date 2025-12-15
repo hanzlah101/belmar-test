@@ -32,6 +32,7 @@ interface FormSelectFieldProps<T extends FieldValues> {
   options: Option[]
   error?: boolean
   disabled?: boolean
+  allowEmpty?: boolean
 }
 
 const FormSelectField = <T extends FieldValues>({
@@ -42,7 +43,8 @@ const FormSelectField = <T extends FieldValues>({
   placeholder = "Select an option",
   options,
   error = false,
-  disabled = false
+  disabled = false,
+  allowEmpty = false
 }: FormSelectFieldProps<T>) => {
   const [isFocused, setIsFocused] = useState(false)
 
@@ -57,9 +59,11 @@ const FormSelectField = <T extends FieldValues>({
           </FormLabel>
 
           <Select
-            onValueChange={field.onChange}
             value={field.value}
             disabled={disabled}
+            onValueChange={(val) => {
+              if (val || allowEmpty) field.onChange(val)
+            }}
           >
             <FormControl
               className={cn(
@@ -75,6 +79,7 @@ const FormSelectField = <T extends FieldValues>({
                 <SelectValue placeholder={placeholder} />
               </SelectTrigger>
             </FormControl>
+
             <SelectContent className="border-gray-200 bg-white">
               {options.map((option) => (
                 <SelectItem key={option.value} value={option.value}>

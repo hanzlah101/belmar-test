@@ -62,10 +62,8 @@ const OtpDialogForm: React.FC<OtpDialogFormProps> = ({
     <Dialog
       open={open}
       onOpenChange={(state) => {
-        if (!state) {
-          form.reset()
-          onOpenChange(false)
-        }
+        form.reset()
+        onOpenChange(state)
       }}
     >
       <DialogContent className="max-w-sm space-y-4">
