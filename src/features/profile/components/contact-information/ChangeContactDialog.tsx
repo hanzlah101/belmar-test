@@ -66,10 +66,15 @@ const ChangeContactDialog: React.FC<ChangeContactDialogProps> = ({
 
     if (!res.code) return toast.error(t2("failed_to_update_contact"))
 
-    const isTaken = res.code === "email_taken" || res.code === "phone_taken"
-    if (isTaken) {
+    const isFieldError =
+      (variant === "EMAIL" &&
+        (res.code === "email_taken" || res.code === "same_email")) ||
+      (variant === "PHONE" &&
+        (res.code === "phone_taken" || res.code === "same_phone"))
+
+    if (isFieldError) {
       form.setError("contact", {
-        message: t2(variant === "EMAIL" ? "email_taken" : "phone_taken")
+        message: t2(res.code)
       })
       return
     }

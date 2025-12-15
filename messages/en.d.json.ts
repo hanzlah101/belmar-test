@@ -206,6 +206,8 @@ declare const messages: {
 
       "email_taken": "This email is already in use.",
       "phone_taken": "This phone number is already in use.",
+      "same_email": "The new email matches your current email.",
+      "same_phone": "The new phone number matches your current phone number.",
       "too_many_otp_requests": "Too many OTP requests. Please wait before trying again.",
       "internal_error": "Something went wrong on our side. Please try again.",
       "change_contact_success": "Contact information updated successfully.",

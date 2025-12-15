@@ -20,18 +20,18 @@ export type ApiRoutes = OpenAPIHono<
           name: string
           email: string | null
           phone: string | null
-          tempEmail: string | null
-          tempPhone: string | null
           profilePic: string | null
           age: number
           gender: "male" | "female" | "other"
-          passwordHash: string
           role: "PATIENT" | "ADMIN"
           isVerified: boolean | null
-          resetPasswordToken: string | null
-          resetPasswordTokenExpiresAt: Date | null
           createdAt: Date
           updatedAt: Date
+          tempEmail: string | null
+          tempPhone: string | null
+          passwordHash: string
+          resetPasswordToken: string | null
+          resetPasswordTokenExpiresAt: Date | null
         }
       }
     }
@@ -529,18 +529,18 @@ export type ApiRoutes = OpenAPIHono<
             name: string
             email: string | null
             phone: string | null
-            tempEmail: string | null
-            tempPhone: string | null
             profilePic: string | null
             age: number
             gender: "male" | "female" | "other"
-            passwordHash: string
             role: "PATIENT" | "ADMIN"
             isVerified: boolean | null
-            resetPasswordToken: string | null
-            resetPasswordTokenExpiresAt: Date | null
             createdAt: Date
             updatedAt: Date
+            tempEmail: string | null
+            tempPhone: string | null
+            passwordHash: string
+            resetPasswordToken: string | null
+            resetPasswordTokenExpiresAt: Date | null
           }
         }
       }
@@ -693,7 +693,12 @@ export type ApiRoutes = OpenAPIHono<
                 }
                 output: {
                   success: false
-                  code: "too_many_otp_requests" | "email_taken" | "phone_taken"
+                  code:
+                    | "too_many_otp_requests"
+                    | "email_taken"
+                    | "phone_taken"
+                    | "same_email"
+                    | "same_phone"
                   message: string
                 }
                 outputFormat: "json"
