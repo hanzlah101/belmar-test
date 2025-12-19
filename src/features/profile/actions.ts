@@ -9,7 +9,9 @@ export const updateContact = async (
   contact: string,
   sessionToken: string | null
 ) => {
-  const response = await api.user.contact.$put(
+  // Type assertion needed due to TypeScript inference issue with intersection types in Docker build
+  // biome-ignore lint/suspicious/noExplicitAny: Required for Docker build type inference issue
+  const response = await (api as any).user.contact.$put(
     {
       json: {
         [identifier]: contact
@@ -28,7 +30,9 @@ export const updateContact = async (
  * Cancel a pending contact (email/phone) update.
  */
 export const cancelContactUpdate = async (sessionToken: string | null) => {
-  const response = await api.user.contact.cancel.$put(undefined, {
+  // Type assertion needed due to TypeScript inference issue with intersection types in Docker build
+  // biome-ignore lint/suspicious/noExplicitAny: Required for Docker build type inference issue
+  const response = await (api as any).user.contact.cancel.$put(undefined, {
     headers: {
       authorization: `Bearer ${sessionToken}`
     }
@@ -46,7 +50,9 @@ export const verifyContact = async (
   contact: string,
   sessionToken: string | null
 ) => {
-  const response = await api.user.contact["verify-otp"].$put(
+  // Type assertion needed due to TypeScript inference issue with intersection types in Docker build
+  // biome-ignore lint/suspicious/noExplicitAny: Required for Docker build type inference issue
+  const response = await (api as any).user.contact["verify-otp"].$put(
     {
       query: {
         token,
@@ -77,7 +83,9 @@ export const updatePassword = async (
   newPassword: string,
   sessionToken: string | null
 ) => {
-  const response = await api.user.password.$put(
+  // Type assertion needed due to TypeScript inference issue with intersection types in Docker build
+  // biome-ignore lint/suspicious/noExplicitAny: Required for Docker build type inference issue
+  const response = await (api as any).user.password.$put(
     {
       json: {
         currentPassword,
@@ -105,7 +113,9 @@ export const updateProfile = async (
   },
   sessionToken: string | null
 ) => {
-  const response = await api.user.$put(
+  // Type assertion needed due to TypeScript inference issue with intersection types in Docker build
+  // biome-ignore lint/suspicious/noExplicitAny: Required for Docker build type inference issue
+  const response = await (api as any).user.$put(
     {
       json: data
     },
