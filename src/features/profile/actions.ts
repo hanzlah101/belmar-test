@@ -7,8 +7,12 @@ import { api } from "@/lib/api"
 export const updateContact = async (
   identifier: "email" | "phone",
   contact: string,
-  sessionToken: string | null
+  sessionToken: string
+
 ) => {
+   if (!sessionToken) {
+   throw new Error("Session token is required")
+ }
   // Type assertion needed due to TypeScript inference issue with intersection types in Docker build
   // biome-ignore lint/suspicious/noExplicitAny: Required for Docker build type inference issue
   const response = await (api as any).user.contact.$put(

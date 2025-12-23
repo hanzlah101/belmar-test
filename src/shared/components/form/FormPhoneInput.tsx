@@ -49,7 +49,7 @@ const FormPhoneInput = <T extends FieldValues>({
               className={cn(
                 "rounded-md border bg-transparent px-2 transition-all",
                 focused && "border-ring ring-[0.5px] ring-ring/50",
-                !focused &&error && "border-red-600 ring-red-300"
+                !focused && error && "border-red-600 ring-red-300"
               )}
             >
               <PhoneInput

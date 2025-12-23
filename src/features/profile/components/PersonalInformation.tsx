@@ -47,13 +47,16 @@ const PersonalInformation = () => {
     if (user) {
       form.setValue("name", user.name)
       form.setValue("gender", user.gender)
-      form.setValue("age", user.age.toString())
+      form.setValue("age", user.age?.toString() ?? "")
     }
-  }, [user, form])
+  }, [user, form.setValue])
 
   const onSubmit = async (values: PersonalInformationSchemaType) => {
+    if (!token) {
+      toast.error("Session expired. Please log in again.")
+      return
+    }
     const ageNumber = Number(values.age)
-
     const res = await updateProfile({ ...values, age: ageNumber }, token)
     if (res.success) {
       if (user) {

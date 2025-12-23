@@ -52,7 +52,7 @@ const ContactInformation = () => {
       setIdentifier(values.contact)
       setPendingIdentifierType(identifierType)
 
-      const res = await updateContact(identifierType, values.contact, token)
+      const res = await updateContact(identifierType, values.contact, token||"")
 
       if (res.success) {
         setOtpToken(res.otpToken)
