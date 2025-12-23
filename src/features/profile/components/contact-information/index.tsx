@@ -41,9 +41,9 @@ const ContactInformation = () => {
   }): Promise<
     | { success: true }
     | {
-        success: false
-        code?: Awaited<ReturnType<typeof updateContact>>["code"]
-      }
+      success: false
+      code?: Awaited<ReturnType<typeof updateContact>>["code"]
+    }
   > => {
     try {
       if (!selectedContact) return { success: false }
@@ -52,7 +52,7 @@ const ContactInformation = () => {
       setIdentifier(values.contact)
       setPendingIdentifierType(identifierType)
 
-      const res = await updateContact(identifierType, values.contact, token||"")
+      const res = await updateContact(identifierType, values.contact, token || "")
 
       if (res.success) {
         setOtpToken(res.otpToken)
@@ -167,7 +167,9 @@ const ContactInformation = () => {
         open={!!otpToken}
         onOpenChange={(state) => {
           if (!state) {
-            cancelContactUpdate(token)
+            if (token) {
+              cancelContactUpdate(token)
+            }
             setOtpToken(null)
             setPendingIdentifierType(null)
           }
