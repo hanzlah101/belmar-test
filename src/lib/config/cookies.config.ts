@@ -3,7 +3,7 @@ export const SESSION_TOKEN_KEY =
 
 export const COOKIE_DEFAULT_CONFIG = {
   httpOnly: true,
-  secure: process.env.NODE_ENV === "production",
+  secure: false, // TODO: Change to true in production
   sameSite: "strict",
   path: "/",
   maxAge: 7 * 24 * 60 * 60

@@ -18,6 +18,7 @@ import {
 } from "@/shared/components/ui/form"
 import AuthLayout from "./AuthLayout"
 import { type OtpSchemaType, useOtpSchema } from "@/shared/schema"
+import { SubmitButton } from "@/shared/components/form"
 
 interface OtpFormProps {
   title: string
@@ -55,6 +56,17 @@ const OtpForm: React.FC<OtpFormProps> = ({
       formId={formId}
       buttonText={buttonText}
       footer={footer}
+      submitButton={
+        <SubmitButton
+          type="submit"
+          form={formId}
+          isSubmitting={form.formState.isSubmitting}
+          disabled={form.formState.isSubmitting}
+          isFullWidth
+        >
+          {buttonText}
+        </SubmitButton>
+      }
     >
       <FormField
         control={form.control}

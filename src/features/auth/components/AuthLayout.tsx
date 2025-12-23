@@ -23,6 +23,7 @@ interface AuthLayoutProps<T extends Record<string, unknown>> {
   children: React.ReactNode
   footer?: React.ReactNode
   showLogo?: boolean
+  submitButton?: React.ReactNode
 }
 
 const AuthLayout = <T extends Record<string, unknown>>({
@@ -34,7 +35,8 @@ const AuthLayout = <T extends Record<string, unknown>>({
   buttonText,
   children,
   footer,
-  showLogo = true
+  showLogo = true,
+  submitButton
 }: AuthLayoutProps<T>): React.ReactElement => (
   <div className="flex min-h-screen items-center justify-center overflow-y-auto p-4 py-16">
     <Card className="w-full rounded-2xl border-0 pb-0 shadow-[0px_4px_47px_0px_rgba(0,_0,_0,_0.1)] sm:max-w-md">
@@ -65,15 +67,19 @@ const AuthLayout = <T extends Record<string, unknown>>({
         </Form>
 
         <div className="flex flex-col gap-3 rounded-b-2xl px-1 py-6">
-          <SubmitButton
-            type="submit"
-            form={formId}
-            isSubmitting={form.formState.isSubmitting}
-            disabled={form.formState.isSubmitting}
-            isFullWidth
-          >
-            {buttonText}
-          </SubmitButton>
+          {submitButton ? (
+            submitButton
+          ) : (
+            <SubmitButton
+              type="submit"
+              form={formId}
+              isSubmitting={form.formState.isSubmitting}
+              disabled={form.formState.isSubmitting}
+              isFullWidth
+            >
+              {buttonText}
+            </SubmitButton>
+          )}
           {footer}
         </div>
       </CardContent>
