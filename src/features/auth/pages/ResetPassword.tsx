@@ -6,7 +6,7 @@ import type React from "react"
 import { useForm } from "react-hook-form"
 import { toast } from "sonner"
 
-import FormInputField from "@/components/shared/FormInputField"
+import { FormInputField } from "@/shared/components/form"
 import { useRouter as useI18nRouter } from "@/i18n/navigation"
 import AuthLayout from "../components/AuthLayout"
 import {

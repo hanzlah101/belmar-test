@@ -1,12 +1,16 @@
 "use client"
 
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import FormInputField from "@/components/shared/FormInputField"
+import {
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger
+} from "@/shared/components/ui/tabs"
+import { FormInputField, FormPhoneInput } from "@/shared/components/form"
 import { useTranslations } from "next-intl"
 import type React from "react"
 import { useEffect, useState } from "react"
 import type { Path, UseFormReturn } from "react-hook-form"
-import FormPhoneInput from "@/components/shared/FormPhoneInput"
 
 type AuthFormShape = {
   email?: string

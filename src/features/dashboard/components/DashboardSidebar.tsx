@@ -1,6 +1,6 @@
 "use client"
 
-import { Button } from "@/components/ui/button"
+import { Button } from "@/shared/components/ui/button"
 import { ADMIN_NAV_ITEMS, PATIENT_NAV_ITEMS } from "@/constants"
 import { useRouter } from "@/i18n/navigation"
 import { cn } from "@/lib/utils"
@@ -11,8 +11,6 @@ import Image from "next/image"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { useMemo, useState } from "react"
-
-const CLEAN_PATH_REGEX = /\/\$/g
 
 interface DashboardSidebarProps {
   isPatient: boolean
@@ -46,10 +44,21 @@ const DashboardSidebar: React.FC<DashboardSidebarProps> = ({ isPatient }) => {
 
   /** Active state check */
   const isActive = (href: string) => {
-    const clean = href.replace(CLEAN_PATH_REGEX, "")
-    const current = pathname.replace(CLEAN_PATH_REGEX, "")
-    return current === clean || current.startsWith(clean)
+    const localePrefix = `/${locale}`
+
+    const cleanPath = pathname.startsWith(localePrefix)
+      ? pathname.slice(localePrefix.length)
+      : pathname
+
+    const cleanHref = href.startsWith(localePrefix)
+      ? href.slice(localePrefix.length)
+      : href
+
+    if (cleanPath === cleanHref) return true
+
+    return false
   }
+
   return (
     <>
       {/* Mobile toggle */}
@@ -115,7 +124,7 @@ const DashboardSidebar: React.FC<DashboardSidebarProps> = ({ isPatient }) => {
           </div>
 
           {/* Logout (fixed bottom) */}
-          <div className="mt-4 shrink-0 border-t pt-4">
+          <div className="shrink-0 border-t pt-4">
             <Button
               variant="ghost"
               className="w-full justify-start gap-3 text-gray-700 hover:bg-gray-100"

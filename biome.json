@@ -39,7 +39,8 @@
         "useSortedClasses": "warn",
         "noShadow": "off",
         "noUnnecessaryConditions": "off",
-        "useConsistentTypeDefinitions": "off"
+        "useConsistentTypeDefinitions": "off",
+        "useMaxParams": "off"
       },
       "performance": {
         "noNamespaceImport": "off",

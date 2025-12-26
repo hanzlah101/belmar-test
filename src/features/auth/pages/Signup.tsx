@@ -7,20 +7,15 @@ import { useState } from "react"
 import { useForm } from "react-hook-form"
 import { toast } from "sonner"
 
-import FormInputField from "@/components/shared/FormInputField"
-import FormSelectField from "@/components/shared/FormSelectField"
-import { Link } from "@/i18n/navigation"
+import { FormSelectField, FormInputField } from "@/shared/components/form"
+import { Link, useRouter } from "@/i18n/navigation"
+import { useAuthStore } from "@/stores/auth-store"
+import { signup, verifyCode } from "../actions"
 import AuthLayout from "../components/AuthLayout"
 import AuthTabs from "../components/AuthTabs"
-import { useRouter } from "@/i18n/navigation"
-import { useAuthStore } from "@/stores/auth-store"
-import {
-  type OtpSchemaType,
-  type SignupSchemaType,
-  useSignupSchema
-} from "../validations"
-import { signup, verifyCode } from "../actions"
 import { useOtp } from "../hooks/use-otp"
+import { type SignupSchemaType, useSignupSchema } from "../validations"
+import type { OtpSchemaType } from "@/shared/schema"
 
 import { applyFieldErrors } from "@/lib/utils"
 
@@ -82,14 +77,7 @@ const SignupFormTabs: React.FC = () => {
         return
       }
 
-      // 3) Successful signup (no OTP required)
-      if ("id" in response && response.id) {
-        toast.success(t(response.code) || "Signup successful")
-        router.push("/login")
-        return
-      }
-
-      // 4) Fallback
+      // 3) Fallback
       toast.error(t(response.code) || "Signup failed")
     } catch (error) {
       toast.error(error instanceof Error ? error.message : "Signup failed")
@@ -115,7 +103,7 @@ const SignupFormTabs: React.FC = () => {
       if ("token" in response && response.token) {
         const user = await fetchAndSetUser(response.token)
         if (user) {
-          toast.success(t(response.code) || "Signup successful")
+          toast.success(t("signupSuccess") || "Signup successful")
           router.push(
             user.role === "ADMIN" ? "/dashboard/admin" : "/dashboard/patient"
           )
@@ -191,9 +179,9 @@ const SignupFormTabs: React.FC = () => {
           control={form.control}
           placeholder={t("genderPlaceholder") || "Select gender"}
           options={[
-            { label: t("male") || "Male", value: "male" },
-            { label: t("female") || "Female", value: "female" },
-            { label: t("other") || "Other", value: "other" }
+            { label: t("genderOptions.male"), value: "male" },
+            { label: t("genderOptions.female"), value: "female" },
+            { label: t("genderOptions.other"), value: "other" }
           ]}
           error={!!form.formState.errors.gender}
         />

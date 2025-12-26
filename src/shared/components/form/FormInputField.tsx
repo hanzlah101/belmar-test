@@ -3,16 +3,16 @@
 import { Eye, EyeOff } from "lucide-react"
 import { useState } from "react"
 import type { Control, FieldValues, Path } from "react-hook-form"
-import { Button } from "@/components/ui/button"
+import { Button } from "@/shared/components/ui/button"
 import {
   FormControl,
   FormField,
   FormItem,
   FormLabel,
   FormMessage
-} from "@/components/ui/form"
-import { Input } from "@/components/ui/input"
-import { Textarea } from "@/components/ui/textarea"
+} from "@/shared/components/ui/form"
+import { Input } from "@/shared/components/ui/input"
+import { Textarea } from "@/shared/components/ui/textarea"
 import { Link } from "@/i18n/navigation"
 import { cn } from "@/lib/utils"
 
@@ -46,6 +46,7 @@ const FormInputField = <T extends FieldValues>({
   resetLabel = "Forgot password?"
 }: FormInputFieldProps<T>) => {
   const [showPassword, setShowPassword] = useState(false)
+  const [isFocused, setIsFocused] = useState(false)
 
   return (
     <FormField
@@ -68,11 +69,13 @@ const FormInputField = <T extends FieldValues>({
                   readOnly={isReadOnly}
                   className={cn(
                     type === "password" && "pr-10",
-                    error && "border-red-600",
+                    !isFocused && error && "border-red-600",
                     "max-h-40"
                   )}
                   rows={10}
                   {...field}
+                  onFocus={() => setIsFocused(true)}
+                  onBlur={() => setIsFocused(false)}
                 />
               ) : (
                 <Input
@@ -89,9 +92,19 @@ const FormInputField = <T extends FieldValues>({
                   readOnly={isReadOnly}
                   className={cn(
                     type === "password" && "pr-10",
-                    error && "border-red-600"
+                    !isFocused && error && "border-red-600"
                   )}
+                  onKeyDown={(e) => {
+                    if (type === "number") {
+                      const blocked = ["e", "E", "+", "-"]
+                      if (blocked.includes(e.key)) {
+                        e.preventDefault()
+                      }
+                    }
+                  }}
                   {...field}
+                  onFocus={() => setIsFocused(true)}
+                  onBlur={() => setIsFocused(false)}
                 />
               )}
               {type === "password" && !isTextArea && (

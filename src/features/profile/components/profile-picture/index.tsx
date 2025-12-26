@@ -1,21 +1,27 @@
 "use client"
 
 import { useState } from "react"
+import { useTranslations } from "next-intl"
 import {
   Card,
   CardHeader,
   CardContent,
   CardTitle,
   CardDescription
-} from "@/components/ui/card"
-import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar"
-import { Button } from "@/components/ui/button"
+} from "@/shared/components/ui/card"
+import {
+  Avatar,
+  AvatarImage,
+  AvatarFallback
+} from "@/shared/components/ui/avatar"
+import { Button } from "@/shared/components/ui/button"
 
 import { getInitials } from "@/lib/utils"
 import { useAuthStore } from "@/stores/auth-store"
 import ProfilePictureDialog from "./ProfilePictureDialog"
 
 const ProfilePicture = () => {
+  const t = useTranslations("Dashboard.profilePicture")
   const user = useAuthStore((s) => s.user)
   const initials = getInitials(user?.name)
   const [open, setOpen] = useState(false)
@@ -24,8 +30,8 @@ const ProfilePicture = () => {
     <>
       <Card>
         <CardHeader>
-          <CardTitle>Profile Picture</CardTitle>
-          <CardDescription>Update your profile photo</CardDescription>
+          <CardTitle>{t("cardTitle")}</CardTitle>
+          <CardDescription>{t("cardDescription")}</CardDescription>
         </CardHeader>
 
         <CardContent className="space-y-4">
@@ -37,7 +43,7 @@ const ProfilePicture = () => {
 
             <div className="space-y-2">
               <Button variant="outline" onClick={() => setOpen(true)}>
-                Upload New Photo
+                {t("uploadButton")}
               </Button>
             </div>
           </div>

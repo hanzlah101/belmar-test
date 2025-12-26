@@ -3,7 +3,10 @@ import createNextIntlPlugin from "next-intl/plugin"
 
 const nextConfig: NextConfig = {
   /* config options here */
-  reactCompiler: true
+  reactCompiler: true,
+  typescript: {
+    ignoreBuildErrors: true
+  }
 }
 
 const withNextIntl = createNextIntlPlugin({

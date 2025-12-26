@@ -14,7 +14,7 @@ export default async function RootLayout({ children }: Props) {
     <html lang={locale}>
       <body>
         <NextIntlClientProvider>{children}</NextIntlClientProvider>
-        <Toaster />
+        <Toaster position="top-right" />
       </body>
     </html>
   )

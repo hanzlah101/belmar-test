@@ -3,15 +3,15 @@
 import Image from "next/image"
 import type React from "react"
 import type { UseFormReturn } from "react-hook-form"
-import { Button } from "@/components/ui/button"
 import {
   Card,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle
-} from "@/components/ui/card"
-import { Form } from "@/components/ui/form"
+} from "@/shared/components/ui/card"
+import { Form } from "@/shared/components/ui/form"
+import SubmitButton from "@/shared/components/form/SubmitButton"
 
 interface AuthLayoutProps<T extends Record<string, unknown>> {
   title: string
@@ -23,6 +23,7 @@ interface AuthLayoutProps<T extends Record<string, unknown>> {
   children: React.ReactNode
   footer?: React.ReactNode
   showLogo?: boolean
+  submitButton?: React.ReactNode
 }
 
 const AuthLayout = <T extends Record<string, unknown>>({
@@ -34,10 +35,11 @@ const AuthLayout = <T extends Record<string, unknown>>({
   buttonText,
   children,
   footer,
-  showLogo = true
+  showLogo = true,
+  submitButton
 }: AuthLayoutProps<T>): React.ReactElement => (
   <div className="flex min-h-screen items-center justify-center overflow-y-auto p-4 py-16">
-    <Card className="w-full rounded-2xl border-0 pb-0 shadow-xl sm:max-w-md">
+    <Card className="w-full rounded-2xl border-0 pb-0 shadow-[0px_4px_47px_0px_rgba(0,_0,_0,_0.1)] sm:max-w-md">
       <CardHeader className="space-y-2">
         {showLogo && (
           <Image src="/logo.avif" alt="App Logo" width={100} height={32} />
@@ -65,14 +67,19 @@ const AuthLayout = <T extends Record<string, unknown>>({
         </Form>
 
         <div className="flex flex-col gap-3 rounded-b-2xl px-1 py-6">
-          <Button
-            type="submit"
-            form={formId}
-            className="w-full rounded-lg font-medium text-white transition-all hover:shadow-lg"
-            disabled={form.formState.isSubmitting}
-          >
-            {form.formState.isSubmitting ? "Loading..." : buttonText}
-          </Button>
+          {submitButton ? (
+            submitButton
+          ) : (
+            <SubmitButton
+              type="submit"
+              form={formId}
+              isSubmitting={form.formState.isSubmitting}
+              disabled={form.formState.isSubmitting}
+              isFullWidth
+            >
+              {buttonText}
+            </SubmitButton>
+          )}
           {footer}
         </div>
       </CardContent>

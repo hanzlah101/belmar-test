@@ -5,7 +5,7 @@ import {
   passwordField,
   phoneField,
   validateEmailOrPhone
-} from "./shared"
+} from "@/shared/schema"
 
 export function useLoginSchema() {
   const t = useTranslations("AuthPage")
