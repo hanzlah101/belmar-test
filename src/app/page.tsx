@@ -1,7 +1,9 @@
-import { getTranslations } from "next-intl/server"
+import { redirect } from "@/i18n/navigation"
+import { getLocale } from "next-intl/server"
 
 export default async function HomePage() {
-  const t = await getTranslations("HomePage")
+  const locale = await getLocale()
 
-  return <h1>{t("title")}</h1>
+  redirect({ href: "/login", locale: locale || "en" })
+  return null
 }
